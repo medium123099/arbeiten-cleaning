@@ -13,65 +13,34 @@ import {
 } from '../data/siteData';
 
 /**
- * Paints organic, feathered construction dust & dried film ONLY across the
- * wordmark zone (zero rectangular box edges). The sponge then physically
- * erases this layer via Canvas `destination-out` directly under the sponge.
+ * Paints a very light, organic misty soap/dust sheen strictly along the right-hand
+ * vertical wipe corridor (never a grey box, never covering the company name).
+ * The sponge smoothly erases it top-to-bottom via Canvas `destination-out`.
  */
-function paintOrganicDust(ctx, width, height) {
+function paintRightCorridorMist(ctx, width, height) {
   ctx.clearRect(0, 0, width, height);
   ctx.save();
 
-  // Soft cloudy dust puffs hugging the central-right wordmark band (no box edges)
-  const clouds = [
-    { x: 0.22, y: 0.48, rx: 0.22, ry: 0.34, a: 0.55 },
-    { x: 0.38, y: 0.46, rx: 0.24, ry: 0.36, a: 0.68 },
-    { x: 0.54, y: 0.50, rx: 0.25, ry: 0.38, a: 0.74 },
-    { x: 0.70, y: 0.49, rx: 0.24, ry: 0.36, a: 0.72 },
-    { x: 0.84, y: 0.50, rx: 0.18, ry: 0.34, a: 0.62 },
-  ];
+  const corridorX = width * 0.78;
+  const corridorRx = Math.max(90, width * 0.16);
+  const corridorRy = height * 0.56;
 
-  for (const c of clouds) {
-    const cx = c.x * width;
-    const cy = c.y * height;
-    const r = Math.max(c.rx * width, c.ry * height);
-    const grad = ctx.createRadialGradient(cx, cy, r * 0.08, cx, cy, r);
-    grad.addColorStop(0, `rgba(226, 232, 240, ${c.a})`);
-    grad.addColorStop(0.5, `rgba(235, 240, 246, ${(c.a * 0.72).toFixed(2)})`);
-    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  const grad = ctx.createRadialGradient(
+    corridorX,
+    height * 0.48,
+    corridorRx * 0.1,
+    corridorX,
+    height * 0.48,
+    Math.max(corridorRx, corridorRy)
+  );
+  grad.addColorStop(0, 'rgba(226, 234, 244, 0.44)');
+  grad.addColorStop(0.55, 'rgba(236, 242, 248, 0.22)');
+  grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
 
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale((c.rx * width) / r, (c.ry * height) / r);
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, Math.PI * 2);
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.restore();
-  }
-
-  // Deterministic fine cement/drywall dust speckles strictly inside the wordmark oval
-  let seed = 1337;
-  const rand = () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-  };
-
-  const dotCount = width < 640 ? 110 : 240;
-  for (let i = 0; i < dotCount; i++) {
-    const angle = rand() * Math.PI * 2;
-    const dist = Math.sqrt(rand());
-    const px = width * (0.5 + Math.cos(angle) * 0.42 * dist);
-    const py = height * (0.5 + Math.sin(angle) * 0.34 * dist);
-    const rad = 0.8 + rand() * 2.2;
-    const alpha = (0.14 + rand() * 0.28) * (1 - dist * 0.5);
-    ctx.beginPath();
-    ctx.arc(px, py, rad, 0, Math.PI * 2);
-    ctx.fillStyle =
-      i % 3 === 0
-        ? `rgba(148, 163, 184, ${alpha.toFixed(2)})`
-        : `rgba(203, 213, 225, ${alpha.toFixed(2)})`;
-    ctx.fill();
-  }
+  ctx.beginPath();
+  ctx.ellipse(corridorX, height * 0.48, corridorRx, corridorRy, 0.08, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
 
   ctx.restore();
 }
@@ -92,7 +61,7 @@ export default function HeroSection({
   const segment = calcState.segment;
   const copy = HERO_CONTENT[segment];
 
-  // Physical scrubbing animation: sponge sweeps across АРБАЙТЕН, erasing dust via destination-out
+  // Calm, silky top-to-bottom sponge wipe with glossy foam & bubbles beside АРБАЙТЕН
   useEffect(() => {
     const stage = stageRef.current;
     const glove = gloveRef.current;
@@ -125,32 +94,30 @@ export default function HeroSection({
     if (prefersReduced) {
       dustCtx.clearRect(0, 0, stageW, stageH);
       foamCtx.clearRect(0, 0, stageW, stageH);
-      glove.style.transform = 'translate3d(0px, -50%, 0px) rotate(0deg) scale(1)';
+      glove.style.transform = 'translate3d(0px, -50%, 0px) rotate(0deg)';
       glove.style.opacity = '1';
       return;
     }
 
-    // Paint initial organic dust film ONLY over the lettering zone
-    paintOrganicDust(dustCtx, stageW, stageH);
+    paintRightCorridorMist(dustCtx, stageW, stageH);
 
     let rafId = 0;
     let isAnimating = true;
     const bubbles = [];
     const lather = [];
 
-    const eraseDustAtSponge = (sx, sy, spongeW, spongeH, angleRad) => {
+    const eraseMistAtSponge = (sx, sy, spongeW, spongeH, angleRad) => {
       dustCtx.save();
       dustCtx.globalCompositeOperation = 'destination-out';
       dustCtx.translate(sx, sy);
       dustCtx.rotate(angleRad);
 
-      const radius = Math.max(spongeW, spongeH) * 0.72;
+      const radius = Math.max(spongeW, spongeH) * 0.85;
       const grad = dustCtx.createRadialGradient(0, 0, radius * 0.25, 0, 0, radius);
       grad.addColorStop(0, 'rgba(0, 0, 0, 1)');
-      grad.addColorStop(0.68, 'rgba(0, 0, 0, 0.88)');
+      grad.addColorStop(0.7, 'rgba(0, 0, 0, 0.85)');
       grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
-      dustCtx.scale(spongeW / (radius * 1.45), spongeH / (radius * 1.45));
       dustCtx.beginPath();
       dustCtx.arc(0, 0, radius, 0, Math.PI * 2);
       dustCtx.fillStyle = grad;
@@ -159,29 +126,30 @@ export default function HeroSection({
     };
 
     const spawnSoapTrail = (sx, sy, widthScale) => {
-      // Translucent wet soapy foam smear left by the sponge (evaporates quickly)
+      // Soft wet soapy foam trail following the sponge downward
       lather.push({
-        x: sx + (Math.random() - 0.5) * 28 * widthScale,
-        y: sy + (Math.random() - 0.5) * 18 * widthScale,
-        rx: (26 + Math.random() * 28) * widthScale,
-        ry: (12 + Math.random() * 14) * widthScale,
-        rot: -0.45 + (Math.random() - 0.5) * 0.5,
-        alpha: 0.34 + Math.random() * 0.18,
+        x: sx + (Math.random() - 0.5) * 26 * widthScale,
+        y: sy - 8 + (Math.random() - 0.5) * 16 * widthScale,
+        rx: (26 + Math.random() * 24) * widthScale,
+        ry: (14 + Math.random() * 14) * widthScale,
+        rot: -0.22 + (Math.random() - 0.5) * 0.25,
+        alpha: 0.36 + Math.random() * 0.16,
         life: 0,
-        maxLife: 0.55 + Math.random() * 0.22,
+        maxLife: 0.95 + Math.random() * 0.35,
       });
 
-      const count = widthScale < 0.65 ? 3 : 5;
+      // Sparkling translucent soap bubbles
+      const count = widthScale < 0.65 ? 2 : 4;
       for (let i = 0; i < count; i++) {
         bubbles.push({
-          x: sx + (Math.random() - 0.5) * 90 * widthScale,
-          y: sy + (Math.random() - 0.5) * 56 * widthScale,
-          r: (1.6 + Math.random() * 4.8) * widthScale,
-          vx: (Math.random() - 0.5) * 18,
-          vy: -10 - Math.random() * 18,
-          alpha: 0.55 + Math.random() * 0.35,
+          x: sx + (Math.random() - 0.5) * 84 * widthScale,
+          y: sy - 6 + (Math.random() - 0.5) * 44 * widthScale,
+          r: (1.8 + Math.random() * 5.4) * widthScale,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -8 - Math.random() * 14,
+          alpha: 0.62 + Math.random() * 0.32,
           life: 0,
-          maxLife: 0.48 + Math.random() * 0.28,
+          maxLife: 0.85 + Math.random() * 0.45,
         });
       }
     };
@@ -205,7 +173,7 @@ export default function HeroSection({
         const opacity = s.alpha * (1 - p) * (1 - p);
         const grad = foamCtx.createRadialGradient(0, 0, 1, 0, 0, s.rx);
         grad.addColorStop(0, `rgba(255, 255, 255, ${opacity.toFixed(3)})`);
-        grad.addColorStop(0.6, `rgba(226, 236, 248, ${(opacity * 0.62).toFixed(3)})`);
+        grad.addColorStop(0.58, `rgba(220, 232, 246, ${(opacity * 0.68).toFixed(3)})`);
         grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
 
         foamCtx.save();
@@ -232,16 +200,16 @@ export default function HeroSection({
         const opacity = b.alpha * (1 - p);
 
         foamCtx.beginPath();
-        foamCtx.arc(b.x, b.y, b.r * (1 - p * 0.18), 0, Math.PI * 2);
-        foamCtx.fillStyle = `rgba(255, 255, 255, ${(opacity * 0.78).toFixed(3)})`;
+        foamCtx.arc(b.x, b.y, b.r * (1 - p * 0.14), 0, Math.PI * 2);
+        foamCtx.fillStyle = `rgba(255, 255, 255, ${(opacity * 0.82).toFixed(3)})`;
         foamCtx.fill();
-        foamCtx.lineWidth = 1;
-        foamCtx.strokeStyle = `rgba(148, 174, 204, ${(opacity * 0.72).toFixed(3)})`;
+        foamCtx.lineWidth = 1.1;
+        foamCtx.strokeStyle = `rgba(148, 174, 204, ${(opacity * 0.78).toFixed(3)})`;
         foamCtx.stroke();
 
-        if (b.r > 2.8) {
+        if (b.r > 2.6) {
           foamCtx.beginPath();
-          foamCtx.arc(b.x - b.r * 0.28, b.y - b.r * 0.28, b.r * 0.24, 0, Math.PI * 2);
+          foamCtx.arc(b.x - b.r * 0.28, b.y - b.r * 0.28, b.r * 0.25, 0, Math.PI * 2);
           foamCtx.fillStyle = `rgba(255, 255, 255, ${opacity.toFixed(3)})`;
           foamCtx.fill();
         }
@@ -256,49 +224,21 @@ export default function HeroSection({
     const isInitial = isFirstRunRef.current;
     isFirstRunRef.current = false;
 
-    // Multi-pass realistic scrub keyframes in relative px offsets from resting right-edge pose
-    const reachLeft = -Math.min(stageW * 0.44, 520);
-    const reachMid = -Math.min(stageW * 0.22, 260);
-    const reachTop = -Math.min(stageH * 0.34, 88);
-    const reachBottom = Math.min(stageH * 0.18, 46);
-
-    const motion = {
-      x: stageW * 0.12,
-      y: reachTop * 1.45,
-      rot: -10,
-      scaleY: 1,
-    };
-
-    const applyGloveAndScrub = (scrubActive = true) => {
-      glove.style.transform = `translate3d(${motion.x.toFixed(1)}px, calc(-50% + ${motion.y.toFixed(1)}px), 0px) rotate(${motion.rot.toFixed(2)}deg) scaleY(${motion.scaleY.toFixed(3)})`;
-
-      if (!scrubActive) return;
-      const sRect = stage.getBoundingClientRect();
-      const gRect = glove.getBoundingClientRect();
-      if (gRect.width < 10) return;
-
-      // Exact center of the dark porous sponge inside the transparent glove PNG (~22% from left, ~48% from top)
-      const spongeX = gRect.left - sRect.left + gRect.width * 0.23;
-      const spongeY = gRect.top - sRect.top + gRect.height * 0.48;
-      const spongeW = gRect.width * 0.38;
-      const spongeH = gRect.height * 0.72;
-      const widthScale = Math.min(1, Math.max(0.55, sRect.width / 1200));
-
-      eraseDustAtSponge(spongeX, spongeY, spongeW, spongeH, (motion.rot * Math.PI) / 180);
-      spawnSoapTrail(spongeX, spongeY, widthScale);
-    };
+    const wipeDuration = isInitial ? 2.15 : 1.55;
+    const progressObj = { p: 0 };
+    const startY = -Math.max(130, stageH * 0.72);
+    const startX = Math.min(26, stageW * 0.025);
 
     const gsapCtx = gsap.context(() => {
-      glove.style.opacity = '1';
-      applyGloveAndScrub(false);
+      glove.style.opacity = '0';
+      glove.style.transform = `translate3d(${startX}px, calc(-50% + ${startY}px), 0px) rotate(-5deg)`;
 
       const tl = gsap.timeline({
-        delay: isInitial ? 0.18 : 0.05,
+        delay: isInitial ? 0.2 : 0.05,
         onComplete: () => {
-          // Gently dissolve any tiny peripheral dust specks left outside the scrub arc
           gsap.to(dustCanvas, {
             opacity: 0,
-            duration: 0.45,
+            duration: 0.5,
             ease: 'power2.out',
             onComplete: () => {
               dustCtx.clearRect(0, 0, stageW, stageH);
@@ -309,46 +249,55 @@ export default function HeroSection({
         },
       });
 
-      // Stroke 1: Sweep down-left from top-right across the upper wordmark
-      tl.to(motion, {
-        x: reachLeft,
-        y: reachTop * 0.45,
-        rot: -13,
-        scaleY: 0.96,
-        duration: 0.48,
-        ease: 'power2.inOut',
-        onUpdate: () => applyGloveAndScrub(true),
-      })
-        // Stroke 2: Scrub diagonally down-right across the middle of АРБАЙТЕН
-        .to(motion, {
-          x: reachMid * 0.35,
-          y: reachBottom * 0.55,
-          rot: 7,
-          scaleY: 0.94,
-          duration: 0.44,
-          ease: 'sine.inOut',
-          onUpdate: () => applyGloveAndScrub(true),
-        })
-        // Stroke 3: Brisk return pass left across the lower half
-        .to(motion, {
-          x: reachLeft * 0.78,
-          y: reachBottom * 0.85,
-          rot: -9,
-          scaleY: 0.95,
-          duration: 0.42,
-          ease: 'sine.inOut',
-          onUpdate: () => applyGloveAndScrub(true),
-        })
-        // Stroke 4: Clean finishing wipe right into resting right-edge pose over ЕН
-        .to(motion, {
-          x: 0,
-          y: 0,
-          rot: 0,
-          scaleY: 1,
-          duration: 0.52,
-          ease: 'power3.out',
-          onUpdate: () => applyGloveAndScrub(true),
-        });
+      // Gentle fade-in as the glove enters from top-right
+      tl.to(
+        glove,
+        {
+          opacity: 1,
+          duration: 0.35,
+          ease: 'power2.out',
+        },
+        0
+      );
+
+      // Single calm, unhurried top-to-bottom wipe stroke beside АРБАЙТЕН
+      tl.to(
+        progressObj,
+        {
+          p: 1,
+          duration: wipeDuration,
+          ease: 'power2.inOut',
+          onUpdate: () => {
+            const p = progressObj.p;
+            const sRect = stage.getBoundingClientRect();
+            const widthScale = Math.min(1, Math.max(0.55, sRect.width / 1200));
+
+            // Smooth downward sweep with subtle organic arc (never crossing onto АРБАЙТЕН)
+            const curY = startY * (1 - p);
+            const curX = startX * (1 - p) - Math.sin(p * Math.PI) * 14 * widthScale;
+            const curRot = -5 * (1 - p) + Math.sin(p * Math.PI) * 1.8;
+
+            glove.style.transform = `translate3d(${curX.toFixed(1)}px, calc(-50% + ${curY.toFixed(1)}px), 0px) rotate(${curRot.toFixed(2)}deg)`;
+
+            if (p > 0.04 && p < 0.96) {
+              const gRect = glove.getBoundingClientRect();
+              if (gRect.width > 10) {
+                const spongeX = gRect.left - sRect.left + gRect.width * 0.23;
+                const spongeY = gRect.top - sRect.top + gRect.height * 0.48;
+                eraseMistAtSponge(
+                  spongeX,
+                  spongeY,
+                  gRect.width * 0.4,
+                  gRect.height * 0.72,
+                  (curRot * Math.PI) / 180
+                );
+                spawnSoapTrail(spongeX, spongeY, widthScale);
+              }
+            }
+          },
+        },
+        0
+      );
     }, stageRef);
 
     return () => {
@@ -433,33 +382,33 @@ export default function HeroSection({
           </div>
         </div>
 
-        {/* CENTRAL VISUAL STAGE: Giant Brand Wordmark + Real Canvas Scrubbing Erase + Soap Foam */}
+        {/* CENTRAL VISUAL STAGE: Full Uncovered АРБАЙТЕН on Left + Calm Top-to-Bottom Sponge Wipe & Bubbles on Right */}
         <div
           ref={stageRef}
           onClick={() => setReplayNonce((n) => n + 1)}
           aria-hidden="true"
-          className="relative my-5 sm:my-6 lg:my-4 h-[145px] sm:h-[210px] md:h-[245px] lg:h-[268px] flex items-center select-none overflow-x-clip overflow-y-visible cursor-pointer"
+          className="relative my-5 sm:my-6 lg:my-4 h-[136px] sm:h-[196px] md:h-[225px] lg:h-[250px] flex items-center select-none overflow-x-clip overflow-y-visible cursor-pointer"
         >
-          {/* Crisp dark-navy brand wordmark on pure white canvas */}
-          <div className="absolute inset-0 flex items-center justify-start pointer-events-none">
-            <span className="font-display font-black uppercase tracking-[-0.045em] leading-none text-[#162334] text-[clamp(2.65rem,11vw,9rem)] whitespace-nowrap">
+          {/* 100% uncovered brand wordmark cleanly occupying the left zone */}
+          <div className="relative z-10 w-[63%] sm:w-[64%] lg:w-[65%] pr-3 flex items-center pointer-events-none">
+            <span className="font-display font-black uppercase tracking-[-0.04em] leading-none text-[#162334] text-[clamp(1.75rem,6.9vw,6.45rem)] whitespace-nowrap">
               АРБАЙТЕН
             </span>
           </div>
 
-          {/* Canvas 1: Organic feathered dust layer erased pixel-by-pixel directly under the sponge */}
+          {/* Canvas 1: Light right-side mist erased gently top-to-bottom by the sponge */}
           <canvas
             ref={dustCanvasRef}
             className="absolute inset-0 w-full h-full pointer-events-none z-10"
           />
 
-          {/* Canvas 2: Live glossy wet soap foam & micro-bubbles trailing the sponge */}
+          {/* Canvas 2: Glossy soap foam trail & sparkling micro-bubbles */}
           <canvas
             ref={foamCanvasRef}
             className="absolute inset-0 w-full h-full pointer-events-none z-15"
           />
 
-          {/* Photorealistic transparent PNG yellow rubber glove + dark porous sponge */}
+          {/* Photorealistic transparent PNG yellow rubber glove + dark porous sponge strictly in right zone */}
           <img
             ref={gloveRef}
             src="images/hero-glove-sponge.png"
@@ -468,7 +417,7 @@ export default function HeroSection({
             height={344}
             decoding="async"
             fetchPriority="high"
-            className="absolute right-[-6px] sm:right-[-10px] top-1/2 z-20 w-[56%] sm:w-[49%] md:w-[45%] lg:w-[42%] max-w-[520px] max-h-[96%] h-auto object-contain pointer-events-none will-change-transform drop-shadow-[0_14px_24px_rgba(22,35,52,0.14)]"
+            className="absolute right-[-6px] sm:right-[-10px] top-1/2 z-20 w-[35%] sm:w-[34%] lg:w-[33%] max-w-[415px] max-h-[92%] h-auto object-contain pointer-events-none will-change-transform drop-shadow-[0_14px_24px_rgba(22,35,52,0.14)]"
           />
         </div>
 
