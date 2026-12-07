@@ -25,6 +25,7 @@ import {
   updateCrmLead,
 } from '../utils/crmApi';
 import { BrandLogo } from './Header';
+import B2bOutreachTab from './B2bOutreachTab';
 
 const STATUSES = [
   { id: 'new', label: 'Новая заявка', pill: 'bg-[#FFE01B] text-[#162334]' },
@@ -73,6 +74,7 @@ export default function CrmDashboard({ onBackToSite }) {
   const [telegramConfigured, setTelegramConfigured] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  const [activeTab, setActiveTab] = useState('leads');
   const [viewMode, setViewMode] = useState('kanban');
   const [query, setQuery] = useState('');
   const [cityFilter, setCityFilter] = useState('all');
@@ -336,11 +338,32 @@ export default function CrmDashboard({ onBackToSite }) {
       {/* CRM Top Bar */}
       <header className="sticky top-0 z-30 bg-white border-b border-[#E4E8F0]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-3">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-5">
             <BrandLogo />
-            <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-[#162334] text-[#FFE01B] text-[12px] font-extrabold">
-              CRM · B2B и Дом
-            </span>
+            <div className="inline-flex p-1 rounded-[12px] bg-[#F4F6F9] border border-[#E4E8F0]">
+              <button
+                type="button"
+                onClick={() => setActiveTab('leads')}
+                className={`h-9 px-3 sm:px-4 rounded-[9px] text-[13px] font-extrabold cursor-pointer transition-colors ${
+                  activeTab === 'leads'
+                    ? 'bg-[#162334] text-white'
+                    : 'text-[#526071] hover:text-[#162334]'
+                }`}
+              >
+                Воронка ({leads.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('outreach')}
+                className={`h-9 px-3 sm:px-4 rounded-[9px] text-[13px] font-extrabold cursor-pointer transition-colors ${
+                  activeTab === 'outreach'
+                    ? 'bg-[#FFE01B] text-[#162334]'
+                    : 'text-[#526071] hover:text-[#162334]'
+                }`}
+              >
+                B2B Рассылка
+              </button>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
@@ -414,6 +437,17 @@ export default function CrmDashboard({ onBackToSite }) {
           </div>
         )}
 
+        {/* B2B Outreach Tab vs Pipeline Tab */}
+        {activeTab === 'outreach' ? (
+          <B2bOutreachTab
+            pin={pin}
+            onConvertedToLead={(lead) => {
+              if (lead) setLeads((prev) => [lead, ...prev]);
+              setActiveTab('leads');
+            }}
+          />
+        ) : (
+        <>
         {/* KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div className="bg-white border border-[#E4E8F0] rounded-[18px] p-5">
@@ -727,6 +761,8 @@ export default function CrmDashboard({ onBackToSite }) {
               </tbody>
             </table>
           </div>
+        )}
+        </>
         )}
       </main>
 
