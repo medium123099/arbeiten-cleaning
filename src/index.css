@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-surface: #f4f6f9;
+  --border-subtle: #e4e8f0;
+  --ink-primary: #162334;
+  --ink-secondary: #526071;
+  --accent-yellow: #ffe01b;
+  --accent-yellow-hover: #f2d200;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid #162334;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: 'Unbounded', 'Manrope', sans-serif;
+}
+
+.font-sans-ui {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Native <dialog> modern patterns */
+dialog.arbeiten-modal {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  background: #ffffff;
+  color: var(--ink-primary);
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  box-shadow: 0 28px 64px -16px rgba(22, 35, 52, 0.28);
+}
+
+dialog.arbeiten-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.arbeiten-modal::backdrop {
+  background: rgba(22, 35, 52, 0.56);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.arbeiten-modal[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 0.22s ease-out,
+      transform 0.22s ease-out,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
+  }
+
+  @starting-style {
+    dialog.arbeiten-modal[open] {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+  }
+}
+
+/* Custom subtle select arrow & form control ergonomics */
+.arbeiten-select {
+  appearance: none;
+  background-image: none;
+  font: inherit;
+}
+
+.arbeiten-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+.arbeiten-input:user-invalid {
+  border-color: #dc2626;
+}
+
+/* Quiet micro-interactions */
+.card-lift {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .card-lift:hover {
+    transform: translateY(-2px);
+    border-color: #cbd4e1;
+    box-shadow: 0 12px 28px -12px rgba(22, 35, 52, 0.12);
+  }
+}
+
+.btn-press {
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.btn-press:active {
+  transform: translateY(1px);
+}
+
+/* Hero floating calculator shadow matching reference */
+.hero-calc-shadow {
+  box-shadow:
+    0 20px 44px -12px rgba(22, 35, 52, 0.12),
+    0 4px 12px -2px rgba(22, 35, 52, 0.05);
+}
+
+/* Trapezoid anchor notch at bottom of hero */
+.hero-bottom-notch {
+  clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
+}
+
+/* Accessible visually hidden helper */
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
