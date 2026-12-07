@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import ServicesSection from './components/ServicesSection';
@@ -6,9 +6,20 @@ import BeforeAfterSection from './components/BeforeAfterSection';
 import CasesAndProcessSection from './components/CasesAndProcessSection';
 import QuoteSectionAndFooter from './components/QuoteSectionAndFooter';
 import EstimateModal from './components/EstimateModal';
+import CrmDashboard from './components/CrmDashboard';
 import { calculateEstimate } from './utils/calculator';
 
+function isCrmLocation() {
+  return (
+    window.location.pathname.startsWith('/crm') ||
+    window.location.hash.startsWith('#/crm') ||
+    window.location.hash === '#crm'
+  );
+}
+
 export default function App() {
+  const [isCrmRoute, setIsCrmRoute] = useState(isCrmLocation);
+
   const [calcState, setCalcState] = useState({
     segment: 'b2b',
     city: 'kazan',
@@ -22,6 +33,16 @@ export default function App() {
 
   const [serviceTab, setServiceTab] = useState('b2b');
   const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    const syncRoute = () => setIsCrmRoute(isCrmLocation());
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
+  }, []);
 
   const estimate = useMemo(() => calculateEstimate(calcState), [calcState]);
 
@@ -50,6 +71,17 @@ export default function App() {
     }));
     setModalOpen(true);
   };
+
+  if (isCrmRoute) {
+    return (
+      <CrmDashboard
+        onBackToSite={() => {
+          window.history.pushState({}, '', '/');
+          setIsCrmRoute(false);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-white text-[#162334]">

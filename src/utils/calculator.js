@@ -82,5 +82,5 @@ export function getWhatsAppUrl(text) {
 }
 
 export function getTelegramUrl(text) {
-  return `https://t.me/${CONTACTS.telegramHandle}?text=${encodeURIComponent(text)}`;
+  return `https://t.me/+${CONTACTS.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }

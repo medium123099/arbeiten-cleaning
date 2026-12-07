@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/crm/assets/(.*)", "destination": "/assets/$1" },
+    { "source": "/crm/images/(.*)", "destination": "/images/$1" },
+    { "source": "/crm", "destination": "/index.html" },
+    { "source": "/crm/(.*)", "destination": "/index.html" }
+  ]
+}

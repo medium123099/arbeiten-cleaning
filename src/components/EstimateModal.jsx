@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, MessageCircle, Send, Upload, X } from 'lucide-react';
 import { buildMessengerText, getTelegramUrl, getWhatsAppUrl } from '../utils/calculator';
+import { submitLeadToCrm } from '../utils/crmApi';
 
 export default function EstimateModal({ isOpen, onClose, estimate }) {
   const dialogRef = useRef(null);
@@ -9,6 +10,7 @@ export default function EstimateModal({ isOpen, onClose, estimate }) {
   const [name, setName] = useState('');
   const [fileName, setFileName] = useState('');
   const [phoneError, setPhoneError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   // Sync native <dialog> showModal() with React open state + Safari light-dismiss fallback
@@ -77,12 +79,33 @@ export default function EstimateModal({ isOpen, onClose, estimate }) {
 
   const messengerText = buildMessengerText(estimate, { phone });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const digits = phone.replace(/\D/g, '');
     if (digits.length < 10) {
       setPhoneError('Укажите корректный номер телефона');
       phoneRef.current?.focus();
+      return;
+    }
+    setSubmitting(true);
+    const res = await submitLeadToCrm({
+      segment: estimate.segment,
+      city: estimate.cityName,
+      objectType: estimate.objectLabel,
+      area: estimate.areaLabel,
+      detail: estimate.detailLabel,
+      crew: estimate.crew,
+      estimatedRange: estimate.priceRangeText,
+      dealAmount: Math.round(estimate.minPrice || 0),
+      phone,
+      name,
+      channel: 'звонок',
+      source: 'Калькулятор на сайте',
+      files: fileName ? [fileName] : [],
+    });
+    setSubmitting(false);
+    if (!res.ok) {
+      setPhoneError(res.error || 'Ошибка отправки. Попробуйте ещё раз.');
       return;
     }
     setSubmitted(true);
@@ -233,9 +256,10 @@ export default function EstimateModal({ isOpen, onClose, estimate }) {
 
             <button
               type="submit"
-              className="btn-press w-full min-h-[52px] rounded-[14px] bg-[#FFE01B] hover:bg-[#F2D200] text-[#162334] text-[15px] font-extrabold cursor-pointer"
+              disabled={submitting}
+              className="btn-press w-full min-h-[52px] rounded-[14px] bg-[#FFE01B] hover:bg-[#F2D200] text-[#162334] text-[15px] font-extrabold cursor-pointer disabled:opacity-60"
             >
-              Зафиксировать расчёт и получить смету
+              {submitting ? 'Сохраняем в CRM...' : 'Зафиксировать расчёт и получить смету'}
             </button>
 
             <div className="pt-2 grid grid-cols-2 gap-2.5">

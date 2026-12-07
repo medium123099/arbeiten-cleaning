@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { CITIES, CONTACTS } from '../data/siteData';
 import { buildMessengerText, getTelegramUrl, getWhatsAppUrl } from '../utils/calculator';
+import { submitLeadToCrm } from '../utils/crmApi';
 import { BrandLogo } from './Header';
 
 const ACCEPTED_TYPES = [
@@ -34,6 +35,8 @@ export default function QuoteSectionAndFooter({ cityId, onCityChange, estimate }
   const [fileError, setFileError] = useState('');
   const [phoneError, setPhoneError] = useState('');
   const [isDragOver, setIsDragOver] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [submittedData, setSubmittedData] = useState(null);
 
   useEffect(() => {
@@ -83,8 +86,9 @@ export default function QuoteSectionAndFooter({ cityId, onCityChange, estimate }
     return '';
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError('');
     const err = validatePhone(phone);
     if (err) {
       setPhoneError(err);
@@ -92,9 +96,32 @@ export default function QuoteSectionAndFooter({ cityId, onCityChange, estimate }
       return;
     }
 
+    setSubmitting(true);
+    const areaText = area ? (area.includes('м²') ? area : `${area} м²`) : estimate.areaLabel;
+    const res = await submitLeadToCrm({
+      segment: estimate.segment,
+      city: currentCity.name,
+      objectType: objectType || estimate.objectLabel,
+      area: areaText,
+      detail: estimate.detailLabel,
+      crew: estimate.crew,
+      estimatedRange: estimate.priceRangeText,
+      dealAmount: Math.round(estimate.minPrice || 0),
+      phone,
+      channel,
+      source: 'Форма расчёта по фото/видео',
+      files: files.map((f) => f.name),
+    });
+    setSubmitting(false);
+
+    if (!res.ok) {
+      setSubmitError(res.error || 'Не удалось отправить заявку. Попробуйте позвонить нам.');
+      return;
+    }
+
     setSubmittedData({
       city: currentCity.name,
-      area: area ? `${area} м²` : estimate.areaLabel,
+      area: areaText,
       objectType: objectType || estimate.objectLabel,
       phone,
       channel,
@@ -458,11 +485,18 @@ export default function QuoteSectionAndFooter({ cityId, onCityChange, estimate }
                       </div>
                     </div>
 
+                    {submitError && (
+                      <p role="alert" className="text-[13px] font-semibold text-red-600">
+                        {submitError}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
-                      className="btn-press w-full min-h-[54px] px-6 rounded-[14px] bg-[#FFE01B] hover:bg-[#F2D200] text-[#162334] text-[16px] font-extrabold cursor-pointer"
+                      disabled={submitting}
+                      className="btn-press w-full min-h-[54px] px-6 rounded-[14px] bg-[#FFE01B] hover:bg-[#F2D200] text-[#162334] text-[16px] font-extrabold cursor-pointer disabled:opacity-60"
                     >
-                      Получить точный расчёт сметы
+                      {submitting ? 'Сохраняем заявку...' : 'Получить точный расчёт сметы'}
                     </button>
                   </form>
                 )}
@@ -583,8 +617,16 @@ export default function QuoteSectionAndFooter({ cityId, onCityChange, estimate }
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] text-[#94A3B8]">
-            <div>
-              © {new Date().getFullYear()} Арбайтен Клининг. Работаем с юридическими и физическими лицами.
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span>
+                © {new Date().getFullYear()} Арбайтен Клининг ({CONTACTS.legalEntity}). Работаем с юрлицами и физлицами.
+              </span>
+              <a
+                href="/crm"
+                className="text-[#CBD4E1] hover:text-[#FFE01B] underline underline-offset-2 transition-colors"
+              >
+                CRM для менеджеров
+              </a>
             </div>
             <div>
               Фотографии объектов-примеров: Holland Storage Solutions (CC BY-SA 4.0), Shixart1985 (CC BY 2.0), Jarosław Ceborski (CC0) · Wikimedia Commons.

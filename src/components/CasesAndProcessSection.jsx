@@ -1,4 +1,4 @@
-import { CheckCircle2, FileCheck2, MapPin, Star } from 'lucide-react';
+import { CheckCircle2, ExternalLink, FileCheck2, MapPin, Star } from 'lucide-react';
 import { B2B_STANDARDS, CASE_STUDIES, REVIEWS, TRUSTED_CLIENTS, WORK_STEPS } from '../data/siteData';
 
 export default function CasesAndProcessSection() {
@@ -155,29 +155,37 @@ export default function CasesAndProcessSection() {
             ))}
           </ol>
 
-          {/* Reputation 4.8 Yandex Maps & 2GIS + Reviews */}
+          {/* Live Yandex Maps Reviews Widget + Verified Highlights */}
           <div className="mt-16 pt-14 border-t border-[#E4E8F0]">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-9">
               <div>
                 <h3 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.025em] leading-[1.15] text-[#162334]">
-                  Рейтинг 4.8 на Яндекс Картах и отзывы заказчиков
+                  Живые отзывы с Яндекс Карт (4.8 ★)
                 </h3>
                 <p className="mt-2 text-[15px] sm:text-[16px] text-[#526071] font-medium">
-                  Что отмечают прорабы, управляющие объектами и владельцы квартир после приёмки.
+                  Подтверждённая карточка компании «Арбайтен Клининг» в Яндекс Картах и высокий рейтинг в 2ГИС.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <div className="flex items-center gap-3 px-4 py-3 rounded-[16px] bg-[#162334] text-white">
+                <a
+                  href="https://yandex.ru/maps/org/arbayten_klining/1324700755/reviews/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-press flex items-center gap-3 px-4 py-3 rounded-[16px] bg-[#162334] hover:bg-[#22354D] text-white"
+                >
                   <div className="flex items-center gap-1 text-[#FFE01B]">
                     <Star className="w-5 h-5 fill-[#FFE01B]" aria-hidden="true" />
                     <span className="text-[22px] font-extrabold leading-none">4.8</span>
                   </div>
                   <div className="text-[13px] leading-tight">
-                    <div className="font-bold">Яндекс Карты</div>
-                    <div className="text-[#CBD4E1]">подтверждённые отзывы</div>
+                    <div className="font-bold inline-flex items-center gap-1">
+                      Яндекс Карты
+                      <ExternalLink className="w-3.5 h-3.5 text-[#FFE01B]" aria-hidden="true" />
+                    </div>
+                    <div className="text-[#CBD4E1]">открыть все отзывы</div>
                   </div>
-                </div>
+                </a>
 
                 <div className="flex items-center gap-3 px-4 py-3 rounded-[16px] bg-[#F4F6F9] border border-[#E4E8F0] text-[#162334]">
                   <Star className="w-5 h-5 text-[#162334] fill-[#FFE01B]" aria-hidden="true" />
@@ -189,46 +197,73 @@ export default function CasesAndProcessSection() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {REVIEWS.map((review) => (
-                <article
-                  key={review.author}
-                  className="bg-[#F4F6F9] border border-[#E4E8F0] rounded-[20px] p-6 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <div
-                        className="flex items-center gap-0.5 text-[#162334]"
-                        aria-label={`Оценка ${review.rating} из 5`}
-                      >
-                        {Array.from({ length: review.rating }).map((_, i) => (
-                          <Star
-                            key={i}
-                            className="w-4 h-4 fill-[#FFE01B] text-[#162334]"
-                            aria-hidden="true"
-                          />
-                        ))}
+            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-6 items-start">
+              {/* Official Embedded Live Yandex Maps Reviews Widget (org 1324700755) */}
+              <div className="bg-white border border-[#E4E8F0] rounded-[22px] overflow-hidden shadow-xs">
+                <div className="relative w-full h-[560px]">
+                  <iframe
+                    title="Отзывы об Арбайтен Клининг на Яндекс Картах"
+                    src="https://yandex.ru/maps-reviews-widget/1324700755?comments"
+                    loading="lazy"
+                    className="w-full h-full border-0"
+                  />
+                </div>
+                <div className="px-4 py-2.5 bg-[#F4F6F9] border-t border-[#E4E8F0] flex items-center justify-between text-[12px] text-[#526071]">
+                  <span>Виджет обновляется напрямую из Яндекс Карт</span>
+                  <a
+                    href="https://yandex.ru/maps/org/arbayten_klining/1324700755/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold text-[#162334] hover:underline inline-flex items-center gap-1"
+                  >
+                    Арбайтен Клининг на карте
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Concise B2B & Private Client Highlights alongside the live widget */}
+              <div className="grid grid-cols-1 gap-4">
+                {REVIEWS.slice(0, 3).map((review) => (
+                  <article
+                    key={review.author}
+                    className="bg-[#F4F6F9] border border-[#E4E8F0] rounded-[20px] p-5 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <div
+                          className="flex items-center gap-0.5 text-[#162334]"
+                          aria-label={`Оценка ${review.rating} из 5`}
+                        >
+                          {Array.from({ length: review.rating }).map((_, i) => (
+                            <Star
+                              key={i}
+                              className="w-4 h-4 fill-[#FFE01B] text-[#162334]"
+                              aria-hidden="true"
+                            />
+                          ))}
+                        </div>
+                        <span className="text-[12px] font-bold text-[#526071] bg-white px-2.5 py-0.5 rounded-full border border-[#E4E8F0]">
+                          {review.source}
+                        </span>
                       </div>
-                      <span className="text-[12px] font-bold text-[#526071] bg-white px-2.5 py-1 rounded-full border border-[#E4E8F0]">
-                        {review.source}
-                      </span>
+
+                      <p className="text-[14px] sm:text-[15px] leading-[1.55] text-[#162334]">
+                        «{review.text}»
+                      </p>
                     </div>
 
-                    <p className="text-[15px] leading-[1.6] text-[#162334]">
-                      «{review.text}»
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-[#E4E8F0]">
-                    <div className="text-[15px] font-extrabold text-[#162334]">
-                      {review.author}
+                    <div className="mt-3.5 pt-3 border-t border-[#E4E8F0]">
+                      <div className="text-[14px] font-extrabold text-[#162334]">
+                        {review.author}
+                      </div>
+                      <div className="text-[12px] text-[#526071] font-medium">
+                        {review.role}
+                      </div>
                     </div>
-                    <div className="text-[13px] text-[#526071] font-medium">
-                      {review.role}
-                    </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </div>
