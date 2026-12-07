@@ -229,7 +229,7 @@ export default function B2bOutreachTab({ pin, onConvertedToLead }) {
 
     const queue = filtered
       .filter((t) => t.email && (selectedIds.size > 0 ? selectedIds.has(t.id) : t.status === 'pending'))
-      .slice(0, 30);
+      .slice(0, 15);
 
     if (queue.length === 0) {
       setBatchLog('Нет выбранных компаний с email в статусе «К отправке».');
@@ -246,9 +246,11 @@ export default function B2bOutreachTab({ pin, onConvertedToLead }) {
       setBatchLog(`[${i + 1}/${queue.length}] Отправляем в ${item.company} (${item.email})...`);
       const ok = await sendViaSmtp(item);
       if (ok) sentOk++;
-      // Safe 4-second anti-spam pause between emails
-      if (i < queue.length - 1) {
-        await new Promise((r) => setTimeout(r, 4000));
+      // Random human-like 18-28s anti-spam pause between emails
+      if (i < queue.length - 1 && !batchAbortRef.current) {
+        const delayMs = 18000 + Math.floor(Math.random() * 10000);
+        setBatchLog(`[${i + 1}/${queue.length}] Отправлено. Антиспам-пауза ${Math.round(delayMs / 1000)} сек...`);
+        await new Promise((r) => setTimeout(r, delayMs));
       }
     }
 
@@ -422,7 +424,7 @@ export default function B2bOutreachTab({ pin, onConvertedToLead }) {
               <Play className="w-3.5 h-3.5" />
               {selectedIds.size > 0
                 ? `Авто-рассылка (${selectedIds.size})`
-                : 'Авто-рассылка по новым (пауза 4с)'}
+                : 'Авто-рассылка (до 15 шт, пауза 20с)'}
             </button>
           )}
         </div>

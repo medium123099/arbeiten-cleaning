@@ -220,17 +220,13 @@ export default async function handler(req, res) {
           greetingTimeout: 10000,
         });
 
-        const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.58;color:#162334;max-width:640px;">${escapeHtml(
-          text
-        ).replaceAll('\n', '<br />')}</div>`;
-
-        await transporter.sendMail({
+        // Pure plain-text email without HTML wrapper maximizes B2B inbox deliverability
+        const info = await transporter.sendMail({
           from: `"${fromName}" <${smtpUser}>`,
           replyTo: smtpUser,
           to: toEmail,
           subject,
           text,
-          html,
         });
 
         // Mark target as sent in persistent Blob store
@@ -248,7 +244,7 @@ export default async function handler(req, res) {
           }
         }
 
-        return sendJson(res, 200, { ok: true, sentTo: toEmail });
+        return sendJson(res, 200, { ok: true, sentTo: toEmail, messageId: info?.messageId || '' });
       }
 
       return sendJson(res, 400, { ok: false, error: 'Неизвестное действие' });
