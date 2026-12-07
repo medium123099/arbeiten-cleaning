@@ -1,0 +1,76 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f68525073.jpg",
+   "files": [
+    "photo-f68525073-500.jpg",
+    "photo-f68525073-960.jpg",
+    "photo-f68525073.jpg"
+   ],
+   "id": "f68525073",
+   "alt": "Automatisches Kleinteilelager Kühllager",
+   "by": "Gilgen Logistics AG",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Automatisches_Kleinteilelager_K%C3%BChllager.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f187101720-960.jpg",
+   "files": [
+    "photo-f187101720-500.jpg",
+    "photo-f187101720-960.jpg"
+   ],
+   "id": "f187101720",
+   "alt": "Modern living room with stylish furniture and a view of the outdoors in a cozy apartment setting",
+   "by": "Shixart1985",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f62125506.jpg",
+   "files": [
+    "photo-f62125506-500.jpg",
+    "photo-f62125506-960.jpg",
+    "photo-f62125506.jpg"
+   ],
+   "id": "f62125506",
+   "alt": "Living room (Unsplash)",
+   "by": "Jarosław Ceborski jarson",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Living_room_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f9436500-500.jpg",
+   "files": [
+    "photo-f9436500-500.jpg"
+   ],
+   "id": "f9436500",
+   "alt": "Modern warehouse with pallet rack storage system",
+   "by": "Axisadman",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f109632818-960.jpg",
+   "files": [
+    "photo-f109632818-500.jpg",
+    "photo-f109632818-960.jpg"
+   ],
+   "id": "f109632818",
+   "alt": "Palletstellingen in een warehouse met framebescherming",
+   "by": "Holland Storage Solutions",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Palletstellingen_in_een_warehouse_met_framebescherming.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
