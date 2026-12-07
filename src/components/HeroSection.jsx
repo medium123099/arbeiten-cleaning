@@ -369,14 +369,14 @@ export default function HeroSection({
             {copy.line2}
           </div>
 
-          <div className="sm:pl-14 lg:pl-20 mt-0.5">
+          <div className="mt-0.5">
             <div
               aria-hidden="true"
               className="text-[28px] sm:text-[44px] lg:text-[52px] font-extrabold tracking-[-0.035em] leading-[1.08] text-[#162334]"
             >
               {copy.line3}
             </div>
-            <p className="mt-3 max-w-[560px] text-[15px] sm:text-[15.5px] leading-[1.52] text-[#526071] font-medium">
+            <p className="mt-3.5 max-w-[600px] text-[15px] sm:text-[16px] leading-[1.55] text-[#526071] font-medium">
               {copy.subtitle}
             </p>
           </div>
