@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { CITIES, CONTACTS } from '../data/siteData';
 import { buildMessengerText, getTelegramUrl, getWhatsAppUrl } from '../utils/calculator';
-import { BrandMark } from './Header';
+import { BrandLogo } from './Header';
 
 const ACCEPTED_TYPES = [
   'image/jpeg',
@@ -478,26 +478,23 @@ export default function QuoteSectionAndFooter({ cityId, onCityChange, estimate }
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] gap-8 pb-10 border-b border-white/12">
             {/* Brand + positioning */}
             <div>
-              <a href="#top" className="inline-flex items-center gap-2.5">
-                <BrandMark className="w-8 h-8" />
-                <span className="font-display font-extrabold text-[20px] tracking-[-0.03em] text-white">
-                  Арбайтен Клининг
-                </span>
+              <a href="#top" className="inline-flex items-center">
+                <BrandLogo dark />
               </a>
               <p className="mt-4 text-[14px] leading-[1.6] text-[#CBD4E1] max-w-[300px]">
-                Промышленный, послестроительный и генеральный клининг. Работаем по договору с юрлицами (безнал, ЭДО) и частными заказчиками.
+                Промышленный, послестроительный и генеральный клининг с 2010 года. Работаем по договору {CONTACTS.legalEntity} с НДС, ЭДО и с частными заказчиками.
               </p>
             </div>
 
             {/* Geography */}
             <div>
               <h3 className="text-[14px] font-extrabold text-[#FFE01B] mb-3.5">
-                География и офис
+                География и офисы
               </h3>
               <ul className="space-y-2.5 text-[14px] text-[#E4E8F0]">
                 <li className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 text-[#FFE01B] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{CONTACTS.kazanAddress}</span>
+                  <span>{CONTACTS.kazanAddresses}</span>
                 </li>
                 <li className="text-[#CBD4E1]">
                   Выездные бригады: Москва, Екатеринбург, Краснодар

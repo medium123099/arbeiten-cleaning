@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { MoveHorizontal, Wrench } from 'lucide-react';
-import { EQUIPMENT_LIST } from '../data/siteData';
+import { EQUIPMENT_LIST, FOUR_REASONS } from '../data/siteData';
 
 export default function BeforeAfterSection() {
   const [position, setPosition] = useState(50);
@@ -121,16 +121,16 @@ export default function BeforeAfterSection() {
 
             <div className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-3">
               <div className="bg-[#F4F6F9] border border-[#E4E8F0] rounded-[14px] p-3 sm:p-3.5">
-                <div className="text-[15px] sm:text-[20px] font-extrabold text-[#162334] whitespace-nowrap">0 царапин</div>
-                <div className="text-[12px] sm:text-[13px] text-[#526071] mt-0.5">подбор падов под покрытие</div>
+                <div className="text-[15px] sm:text-[20px] font-extrabold text-[#162334] whitespace-nowrap">с 2010 года</div>
+                <div className="text-[12px] sm:text-[13px] text-[#526071] mt-0.5">16+ лет на промышленных объектах</div>
               </div>
               <div className="bg-[#F4F6F9] border border-[#E4E8F0] rounded-[14px] p-3 sm:p-3.5">
-                <div className="text-[15px] sm:text-[20px] font-extrabold text-[#162334] whitespace-nowrap">HEPA / M</div>
-                <div className="text-[12px] sm:text-[13px] text-[#526071] mt-0.5">сбор бетонной пыли</div>
+                <div className="text-[15px] sm:text-[20px] font-extrabold text-[#162334] whitespace-nowrap">0 судов</div>
+                <div className="text-[12px] sm:text-[13px] text-[#526071] mt-0.5">по ущербу за 10+ лет работы</div>
               </div>
               <div className="bg-[#F4F6F9] border border-[#E4E8F0] rounded-[14px] p-3 sm:p-3.5">
-                <div className="text-[15px] sm:text-[20px] font-extrabold text-[#162334] whitespace-nowrap">100% свой</div>
-                <div className="text-[12px] sm:text-[13px] text-[#526071] mt-0.5">парк машин без аренды</div>
+                <div className="text-[15px] sm:text-[20px] font-extrabold text-[#162334] whitespace-nowrap">66 позиций</div>
+                <div className="text-[12px] sm:text-[13px] text-[#526071] mt-0.5">инвентаря и концентратов</div>
               </div>
             </div>
           </div>
@@ -158,6 +158,36 @@ export default function BeforeAfterSection() {
                 <p className="mt-1.5 text-[14px] leading-[1.5] text-[#526071]">
                   {item.desc}
                 </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 4 Key Differentiators from Official Commercial Proposal */}
+        <div className="mt-14 pt-12 border-t border-[#E4E8F0]">
+          <div className="max-w-[700px] mb-8">
+            <h3 className="text-[24px] sm:text-[32px] font-extrabold tracking-[-0.025em] leading-[1.15] text-[#162334]">
+              4 технологических стандарта, которые мы выполняем на каждом объекте
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {FOUR_REASONS.map((reason) => (
+              <div
+                key={reason.num}
+                className="bg-[#F4F6F9] border border-[#E4E8F0] rounded-[20px] p-6 flex items-start gap-4"
+              >
+                <span className="w-10 h-10 rounded-[12px] bg-[#162334] text-[#FFE01B] font-display font-extrabold text-[17px] inline-flex items-center justify-center shrink-0">
+                  {reason.num}
+                </span>
+                <div>
+                  <h4 className="text-[17px] sm:text-[18px] font-extrabold text-[#162334] leading-snug">
+                    {reason.title}
+                  </h4>
+                  <p className="mt-2 text-[14px] leading-[1.55] text-[#526071]">
+                    {reason.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>

@@ -1,21 +1,38 @@
 import { CheckCircle2, FileCheck2, MapPin, Star } from 'lucide-react';
-import { B2B_STANDARDS, CASE_STUDIES, REVIEWS, WORK_STEPS } from '../data/siteData';
+import { B2B_STANDARDS, CASE_STUDIES, REVIEWS, TRUSTED_CLIENTS, WORK_STEPS } from '../data/siteData';
 
 export default function CasesAndProcessSection() {
   return (
     <>
-      {/* SCREEN 4: COMPLETED PROJECTS IN 4 CITIES + B2B CONTRACT STANDARDS */}
+      {/* SCREEN 4: COMPLETED PROJECTS IN 4 CITIES + REAL CLIENTS + B2B CONTRACT STANDARDS */}
       <section id="cases" className="py-16 sm:py-20 lg:py-24 bg-[#F4F6F9] border-b border-[#E4E8F0]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
-            <div className="max-w-[660px]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+            <div className="max-w-[680px]">
               <h2 className="text-[30px] sm:text-[40px] lg:text-[44px] font-extrabold tracking-[-0.03em] leading-[1.1] text-[#162334]">
-                Выполненные объекты в 4 городах
+                Выполненные объекты и крупные заказчики
               </h2>
               <p className="mt-3 text-[16px] leading-[1.55] text-[#526071] font-medium">
-                Казань, Москва, Екатеринбург и Краснодар — типовые объёмы, сроки и состав наших бригад.
+                Казань, Москва, Екатеринбург и Краснодар — реальные объёмы, смета с НДС и состав бригад.
               </p>
             </div>
+          </div>
+
+          {/* Static B2B Client Roster (from official КП, zero marquee) */}
+          <div className="mb-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            {TRUSTED_CLIENTS.map((client) => (
+              <div
+                key={client.name}
+                className="bg-white border border-[#E4E8F0] rounded-[16px] px-4 py-3.5 flex flex-col justify-center"
+              >
+                <div className="text-[15px] font-extrabold text-[#162334] leading-snug">
+                  {client.name}
+                </div>
+                <div className="text-[12px] font-medium text-[#526071] mt-0.5 leading-snug">
+                  {client.detail}
+                </div>
+              </div>
+            ))}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -57,7 +74,7 @@ export default function CasesAndProcessSection() {
                       <dd className="text-[15px] font-extrabold text-[#162334] mt-0.5">{item.area}</dd>
                     </div>
                     <div>
-                      <dt className="text-[12px] font-semibold text-[#526071]">Срок</dt>
+                      <dt className="text-[12px] font-semibold text-[#526071]">Срок / Смета</dt>
                       <dd className="text-[15px] font-extrabold text-[#162334] mt-0.5">{item.duration}</dd>
                     </div>
                     <div>

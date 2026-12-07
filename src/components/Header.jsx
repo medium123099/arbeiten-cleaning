@@ -4,28 +4,51 @@ import { CITIES } from '../data/siteData';
 
 const NAV_LINKS = [
   { href: '#directions', label: 'Направления' },
+  { href: '#equipment', label: 'Технологии' },
   { href: '#cases', label: 'Кейсы' },
-  { href: '#equipment', label: 'Техника' },
-  { href: '#quote', label: 'Расчёт' },
   { href: '#reviews', label: 'Отзывы' },
+  { href: '#quote', label: 'Расчёт' },
 ];
 
-export function BrandMark({ className = 'w-7 h-7' }) {
+/**
+ * Adapted brand logo from Арбайтен Клининг's official КП mark
+ * (pitched roof chevron + bold АРБАЙТЕН + tracked КЛИНИНГ), restyled to site palette.
+ */
+export function BrandLogo({ dark = false }) {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="16" cy="16" r="15" fill="#FFE01B" />
-      <path
-        d="M8.5 11.5L13.5 6.5M7 18L18 7M9.5 23.5L23.5 9.5M14.5 25.5L25.5 14.5"
-        stroke="#FFFFFF"
-        strokeWidth="2.3"
-        strokeLinecap="round"
-      />
-    </svg>
+    <span className="inline-flex items-center gap-2.5 shrink-0 select-none">
+      {/* Iconic pitched roof chevron badge from original logo */}
+      <span
+        aria-hidden="true"
+        className={`w-9 h-9 rounded-[10px] inline-flex items-center justify-center shrink-0 ${
+          dark ? 'bg-[#FFE01B]' : 'bg-[#162334]'
+        }`}
+      >
+        <svg viewBox="0 0 32 32" fill="none" className="w-6 h-6">
+          <path
+            d="M4.5 18.5L16 9L27.5 18.5V23.5L16 14L4.5 23.5V18.5Z"
+            fill={dark ? '#162334' : '#FFE01B'}
+          />
+        </svg>
+      </span>
+
+      <span className="flex flex-col leading-none">
+        <span
+          className={`font-display font-black uppercase text-[15px] sm:text-[16px] tracking-[-0.02em] ${
+            dark ? 'text-white' : 'text-[#162334]'
+          }`}
+        >
+          АРБАЙТЕН
+        </span>
+        <span
+          className={`mt-1 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.28em] ${
+            dark ? 'text-[#FFE01B]' : 'text-[#526071]'
+          }`}
+        >
+          КЛИНИНГ
+        </span>
+      </span>
+    </span>
   );
 }
 
@@ -36,17 +59,14 @@ export default function Header({ cityId, onCityChange, onOpenModal }) {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E4E8F0]/80">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-2 xl:gap-4">
-        {/* Left: Brand logo + compact city selector */}
+        {/* Left: Adapted official brand logo + compact city selector */}
         <div className="flex items-center gap-2.5 xl:gap-4 shrink-0">
           <a
             href="#top"
-            className="inline-flex items-center gap-2 shrink-0 group focus-visible:rounded-lg"
+            className="inline-flex items-center focus-visible:rounded-lg"
             aria-label="Арбайтен Клининг — на главную"
           >
-            <BrandMark className="w-7 h-7 shrink-0" />
-            <span className="font-display font-extrabold text-[17px] sm:text-[19px] tracking-[-0.03em] text-[#162334] leading-none">
-              арбайтен
-            </span>
+            <BrandLogo />
           </a>
 
           <div className="relative hidden sm:flex items-center shrink-0">
@@ -146,7 +166,7 @@ export default function Header({ cityId, onCityChange, onOpenModal }) {
               >
                 {CITIES.map((city) => (
                   <option key={city.id} value={city.id}>
-                    {city.name} — {city.office}
+                    {city.name}
                   </option>
                 ))}
               </select>
